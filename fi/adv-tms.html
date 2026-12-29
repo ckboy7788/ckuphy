@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>隔著頭骨刺激大腦｜CK師 大學普通物理教材</title>
+<meta name="claude:search" content="大學普通物理教材的進階補充頁：隔著頭骨刺激大腦。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="fi-adv-tms">
+<header class="top"><div class="wrap"><p><b>CK師｜大學普通物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c3">回到「電磁感應」</a><p class="no">進階思考</p><h1>隔著頭骨刺激大腦</h1><p class="lead">醫生把一個線圈放在頭皮上，按下按鈕，病人的手指就動了一下。沒有電極、沒有傷口，靠的是改變得非常快的磁場。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#coil">頭皮上的線圈</a></li><li><a href="#nerve">讓神經動起來</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="coil"><header class="h1"><h2>頭皮上的線圈</h2><p>感應電場</p></header>
+<h4>磁場可以穿過頭骨</h4>
+<p>頭骨是絕緣體，直接在頭皮上通電，大部分的電流只在頭皮流動，而且很痛。磁場則不受影響，可以直接穿過去。在大腦表面，磁場用大約 0.1 ms 升到 0.5 T：</p>
+<div class="eq" id="eq-n1"><div><math display="block"><mfrac><mrow><mi>d</mi><mi class="mx">B</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>0.50</mn></mrow><mrow><mn>1.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>5.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>3</mn></mrow></msup></math></div><span>(1)</span></div>
+<p>單位是 T/s。離線圈的軸 <math displaystyle="true"><mi>r</mi></math> 處，感應電場大約是</p>
+<div class="eq" id="eq-n2"><div><math display="block"><mi class="ma">E</mi><mo>=</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mfrac><mrow><mi>d</mi><mi class="mx">B</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math></div><span>(2)</span></div>
+<p><math displaystyle="true"><mi>r</mi><mo>=</mo><mn>4</mn></math> cm 時，大約 100 V/m，剛好足以讓神經產生訊號。這個方法叫<strong>經顱磁刺激</strong>，用來檢查神經，也用來治療一部分的憂鬱症。</p>
+<figure id="fig-tms"><div class="sim" data-sim="tms"></div><figcaption><b>圖 1</b>　線圈的磁場隨時間改變。上圖是磁場，下圖是大腦裡的感應電場。<span class="do"><b>動手做</b>改變磁場上升的時間，看電場能不能超過神經的門檻。</span></figcaption></figure>
+</section><section class="chap c2" id="nerve"><header class="h1"><h2>讓神經動起來</h2><p>快比強重要</p></header>
+<p>醫院的磁振造影有 1.5 T，比這裡強，卻不會刺激大腦，因為磁場<strong>不改變</strong>。病人很快地移動，或是梯度磁場快速切換時，有些人會感覺到輕微的刺痛，也是同樣的原因。</p>
+<p>要在 0.1 ms 內產生這麼強的磁場，需要幾千安培的電流。電池做不到，所以先把能量慢慢存進電容器，再一次放出來。</p>
+<div class="ex"><p class="tag">例題 1　<b>需要多大的設備</b></p><p>(1) 磁場在 0.10 ms 內升到 0.50 T，離軸 4.0 cm 處的感應電場？(2) 大腦的電阻率約 3.0 Ω·m，電流密度多少？(3) 線圈電感相當於儲存 500 J 的能量，由 2.8 kV 的電容器提供，電容要多大？(4) 磁場升到相同的值，但是時間改成 10 ms，電場變成多少？還有效嗎？</p><p class="idea"><b>怎麼想</b>(3) 用 <span class="nb"><math displaystyle="true"><mi>U</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>C</mi><msup><mrow><mi>V</mi></mrow><mrow><mn>2</mn></mrow></msup></math>。</span></p><details><summary>看解答</summary><p>(1) <math displaystyle="true"><mn>0.020</mn><mo>×</mo><mn>5.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>3</mn></mrow></msup><mo>=</mo><mn>100</mn></math> V/m。</p><p>(2) <math displaystyle="true"><mfrac><mrow><mn>100</mn></mrow><mrow><mn>3.0</mn></mrow></mfrac><mo>=</mo><mn>33</mn></math> A/m²。</p><p>(3) <math displaystyle="true"><mfrac><mrow><mn>2</mn><mo>×</mo><mn>500</mn></mrow><mrow><mo stretchy="false">(</mo><mn>2.8</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>3</mn></mrow></msup><msup><mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>1.3</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>4</mn></mrow></msup></math> F，130 μF。</p><p>(4) 1.0 V/m，只有百分之一，沒有作用。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>這是需要醫師操作的醫療設備。裝有心律調節器或體內有金屬的人不能使用，因為渦電流會加熱金屬。</p></div></section>
+<p class="more"><a href="index.html#c3">讀完了，回到「電磁感應」</a></p>
+<footer>參考講義：CK師的普通物理銜接講義。章節順序參考大學普通物理的一般編排。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-fi.js"></script><script src="../common/app.js"></script>
+</body></html>
