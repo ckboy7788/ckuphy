@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>看見身體裡面的水｜CK師 大學普通物理教材</title>
+<meta name="claude:search" content="大學普通物理教材的進階補充頁：看見身體裡面的水。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="ao-adv-mri">
+<header class="top"><div class="wrap"><p><b>CK師｜大學普通物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b2">回到「原子」</a><p class="no">進階思考</p><h1>看見身體裡面的水</h1><p class="lead">核磁共振影像不用 X 光，只用磁場和無線電波。它看見的是氫原子核，也就是質子的自旋。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#flip">讓質子翻轉</a></li><li><a href="#where">用頻率找位置</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="flip"><header class="h1"><h2>讓質子翻轉</h2><p>核磁共振</p></header>
+<p>質子的自旋也是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>，</span>磁矩 <math displaystyle="true"><msub><mrow><mi>μ</mi></mrow><mrow><mi>p</mi></mrow></msub><mo>=</mo><mn>1.41</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>26</mn></mrow></msup></math> J/T，比電子小 660 倍。在磁場中分成兩個能階，用剛好的頻率照射，質子就會翻轉：</p>
+<div class="eq" id="eq-q1"><div><math display="block"><mi>h</mi><mi>f</mi><mo>=</mo><mn>2</mn><msub><mrow><mi>μ</mi></mrow><mrow><mi>p</mi></mrow></msub><mi>B</mi></math></div><span>(1)</span></div>
+<p>每 1 T 對應 42.6 MHz，是無線電波的範圍。照射停止後，質子慢慢回復，放出相同頻率的電波，由線圈接收。</p>
+</section><section class="chap c2" id="where"><header class="h1"><h2>用頻率找位置</h2><p>梯度磁場</p></header>
+<p>無線電波的波長有幾公尺，照<a href="../df/index.html">繞射</a>的極限，不可能直接看清楚幾公釐的東西。辦法是讓磁場<strong>隨位置改變</strong>：</p>
+<div class="eq" id="eq-q2"><div><math display="block"><mi>B</mi><mo>=</mo><msub><mrow><mi>B</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>+</mo><mi>G</mi><mi>x</mi><mspace width="2em"></mspace><mi>f</mi><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mrow><mi>μ</mi></mrow><mrow><mi>p</mi></mrow></msub></mrow><mrow><mi>h</mi></mrow></mfrac><mo stretchy="false">(</mo><msub><mrow><mi>B</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>+</mo><mi>G</mi><mi>x</mi><mo stretchy="false">)</mo></math></div><span>(2)</span></div>
+<p>不同位置的質子，頻率不同。分析收到的頻率，就知道每個位置有多少水。</p>
+<figure id="fig-mri"><div class="sim" data-sim="mri"></div><figcaption><b>圖 1</b>　身體裡有兩團水，下面是收到的頻率。<span class="do"><b>動手做</b>改變第二團水的位置和磁場的梯度。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>3 特斯拉的機器</b></p><p><math displaystyle="true"><mi>B</mi><mo>=</mo><mn>3.0</mn></math> T。(1) 質子翻轉的頻率？(2) 310 K 時 <math displaystyle="true"><mi>k</mi><mi>T</mi><mo>=</mo><mn>0.0267</mn></math> eV。低能階比高能階多出的比例大約 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi>h</mi><mi>f</mi></mrow><mrow><mn>2</mn><mi>k</mi><mi>T</mi></mrow></mfrac></math>，</span>是多少？(3) 為什麼這樣還收得到？1 cm³ 的水有 <math displaystyle="true"><mn>6.7</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>22</mn></mrow></msup></math> 個氫原子。(4) 梯度 40 mT/m，相距 1.0 mm 的兩點，頻率差多少？</p><p class="idea"><b>怎麼想</b><math displaystyle="true"><mi>h</mi><mo>=</mo><mn>4.14</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>15</mn></mrow></msup></math> eV·s。</p><details><summary>看解答</summary><p>(1) 128 MHz。</p><p>(2) 能量 <math displaystyle="true"><mn>5.3</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>7</mn></mrow></msup></math> eV，<span class="nb"><math displaystyle="true"><mn>9.9</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>6</mn></mrow></msup></math>，</span>一百萬個只多十個。</p><p>(3) 每 1 cm³ 仍然多出 <math displaystyle="true"><mn>7</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>17</mn></mrow></msup></math> 個，數量很大。</p><p>(4) <math displaystyle="true"><mn>42.6</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>6</mn></mrow></msup><mo>×</mo><mn>0.040</mn><mo>×</mo><mn>0.0010</mn><mo>=</mo><mn>1.7</mn></math> kHz，很容易分辨。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>核磁共振的「核」是原子核，<strong>沒有</strong>放射性。它的危險來自很強的磁場，會把鐵製的物品吸進機器裡。</p></div></section>
+<p class="more"><a href="index.html#b2">讀完了，回到「原子」</a></p>
+<footer>參考講義：CK師的普通物理銜接講義。章節順序參考大學普通物理的一般編排。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ao.js"></script><script src="../common/app.js"></script>
+</body></html>
