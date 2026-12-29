@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>3.7 V 變成 5 V｜CK師 大學普通物理教材</title>
+<meta name="claude:search" content="大學普通物理教材的進階補充頁：3.7 V 變成 5 V。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="ac-adv-boost">
+<header class="top"><div class="wrap"><p><b>CK師｜大學普通物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c3">回到「電感與交流電」</a><p class="no">進階思考</p><h1>3.7 V 變成 5 V</h1><p class="lead">行動電源裡的電池只有 3.7 V，輸出卻是 5 V。直流電不能用變壓器，靠的是一個線圈和一個每秒切換一百萬次的開關。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#switch">開關和線圈</a></li><li><a href="#choice">為什麼充電器愈來愈小</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="switch"><header class="h1"><h2>開關和線圈</h2><p>升壓電路</p></header>
+<h4>兩個步驟</h4>
+<p>線圈先接在電池兩端，再接到輸出端，不斷重複。每個週期 <math displaystyle="true"><mi>T</mi></math> 裡，開關接通的比例是 <span class="nb"><math displaystyle="true"><mi>D</mi></math>。</span></p>
+<div class="note"><b></b><p>第 1 步：開關接通，線圈的電壓是 <span class="nb"><math displaystyle="true"><msub class="mx"><mrow><mi>V</mi></mrow><mrow><mi>i</mi><mi>n</mi></mrow></msub></math>，</span>電流等速增加，能量存進磁場。</p><p>第 2 步：開關切斷，電流不能突然停止，線圈把自己的電壓加在電池上，一起推向輸出端。</p></div>
+<p>第一步，電流增加</p>
+<div class="eq" id="eq-k1"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi class="ma">I</mi><mo>=</mo><mfrac><mrow><msub class="mx"><mrow><mi>V</mi></mrow><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><mrow><mi>L</mi></mrow></mfrac><mi>D</mi><mi>T</mi></math></div><span>(1)</span></div>
+<p>第二步，線圈的電壓是 <span class="nb"><math displaystyle="true"><msub class="mx"><mrow><mi>V</mi></mrow><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>−</mo><msub class="mx"><mrow><mi>V</mi></mrow><mrow><mi>i</mi><mi>n</mi></mrow></msub></math>，</span>電流減少</p>
+<div class="eq" id="eq-k2"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi class="ma">I</mi><mo>=</mo><mfrac><mrow><msub class="mx"><mrow><mi>V</mi></mrow><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>−</mo><msub class="mx"><mrow><mi>V</mi></mrow><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><mrow><mi>L</mi></mrow></mfrac><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>D</mi><mo stretchy="false">)</mo><mi>T</mi></math></div><span>(2)</span></div>
+<p>穩定時，增加的和減少的相同：</p>
+<div class="eq" id="eq-k3"><div><math display="block"><msub class="mx"><mrow><mi>V</mi></mrow><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub class="mx"><mrow><mi>V</mi></mrow><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><mrow><mn>1</mn><mo>−</mo><mi>D</mi></mrow></mfrac></math></div><span>(3)</span></div>
+<p>輸出電壓<strong>只由開關的比例決定</strong>，和電感無關。</p>
+<figure id="fig-bst"><div class="sim" data-sim="bst"></div><figcaption><b>圖 1</b>　電池 3.7 V，線圈 2.2 μH，每秒切換一百萬次。圖是線圈的電流。<span class="do"><b>動手做</b>改變開關接通的比例，看輸出電壓和電流的起伏。</span></figcaption></figure>
+</section><section class="chap c2" id="choice"><header class="h1"><h2>為什麼充電器愈來愈小</h2><p>切換得愈快愈好</p></header>
+<p>電流的起伏和 <math displaystyle="true"><mfrac><mrow><mi>T</mi></mrow><mrow><mi>L</mi></mrow></mfrac></math> 成正比。切換愈快，<math displaystyle="true"><mi>T</mi></math> 愈小，用小小的線圈就夠了。現在的充電器能做得這麼小，主要就是因為新材料的開關可以切換得更快。</p>
+<div class="ex"><p class="tag">例題 1　<b>行動電源</b></p><p>由 3.7 V 升到 5.0 V，輸出 2.0 A，不計損失。(1) 開關接通的比例？(2) 頻率 1.0 MHz、線圈 2.2 μH，電流的起伏？(3) 電池要供應多少電流？(4) 頻率只有 10 kHz 時，要有相同的起伏，線圈要多大？</p><p class="idea"><b>怎麼想</b>輸入和輸出的功率相同。</p><details><summary>看解答</summary><p>(1) <span class="nb"><math displaystyle="true"><mn>1</mn><mo>−</mo><mfrac><mrow><mn>3.7</mn></mrow><mrow><mn>5.0</mn></mrow></mfrac><mo>=</mo><mn>0.26</mn></math>。</span></p><p>(2) <math displaystyle="true"><mfrac><mrow><mn>3.7</mn><mo>×</mo><mn>0.26</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mrow><mn>2.2</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>0.44</mn></math> A。</p><p>(3) <math displaystyle="true"><mfrac><mrow><mn>5.0</mn><mo>×</mo><mn>2.0</mn></mrow><mrow><mn>3.7</mn></mrow></mfrac><mo>=</mo><mn>2.7</mn></math> A。</p><p>(4) 100 倍，220 μH，體積和重量都大很多。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p><math displaystyle="true"><mi>D</mi></math> 接近 1 時，式子說電壓可以無限大。實際上線圈和開關有電阻，損失會愈來愈多，通常只升到四、五倍。</p></div>
+<p>上一章的電動車，低速煞車時也用這個方法，把馬達發的電升壓，再充回電池。</p></section>
+<p class="more"><a href="index.html#c3">讀完了，回到「電感與交流電」</a></p>
+<footer>參考講義：CK師的普通物理銜接講義。章節順序參考大學普通物理的一般編排。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ac.js"></script><script src="../common/app.js"></script>
+</body></html>
