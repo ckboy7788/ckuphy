@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>太陽能電池的極限｜CK師 大學普通物理教材</title>
+<meta name="claude:search" content="大學普通物理教材的進階補充頁：太陽能電池的極限。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="sd-adv-sun">
+<header class="top"><div class="wrap"><p><b>CK師｜大學普通物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c2">回到「固體的導電」</a><p class="no">進階思考</p><h1>太陽能電池的極限</h1><p class="lead">市面上的矽太陽能電池，效率大約 20% 出頭，不是因為做得不夠好。只要用單一的能隙，就一定會浪費超過一半的陽光。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#two">兩種損失</a></li><li><a href="#best">最好的能隙</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="two"><header class="h1"><h2>兩種損失</h2><p>太弱和太強的光子</p></header>
+<p>一個光子最多產生一對電子和電洞，可以用的能量大約是 <span class="nb"><math displaystyle="true"><msub class="mf"><mrow><mi>E</mi></mrow><mrow><mi>g</mi></mrow></msub></math>：</span></p>
+<ul class="li"><li>光子的能量<strong>小於</strong> <span class="nb"><math displaystyle="true"><msub class="mf"><mrow><mi>E</mi></mrow><mrow><mi>g</mi></mrow></msub></math>：</span>不能讓電子跳上去，直接穿過，全部浪費。</li><li>光子的能量<strong>大於</strong> <span class="nb"><math displaystyle="true"><msub class="mf"><mrow><mi>E</mi></mrow><mrow><mi>g</mi></mrow></msub></math>：</span>多出來的部分，很快變成熱。</li></ul>
+</section><section class="chap c2" id="best"><header class="h1"><h2>最好的能隙</h2><p>積分求極限</p></header>
+<p>把太陽當成 5800 K 的黑體，令 <span class="nb"><math displaystyle="true"><mi>x</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>f</mi></mrow><mrow><mi>k</mi><mi>T</mi></mrow></mfrac></math>，</span><span class="nb"><math displaystyle="true"><msub><mrow><mi>x</mi></mrow><mrow><mi>g</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub class="mf"><mrow><mi>E</mi></mrow><mrow><mi>g</mi></mrow></msub></mrow><mrow><mi>k</mi><mi>T</mi></mrow></mfrac></math>。</span>能量大於 <math displaystyle="true"><msub class="mf"><mrow><mi>E</mi></mrow><mrow><mi>g</mi></mrow></msub></math> 的光子數乘上 <span class="nb"><math displaystyle="true"><msub class="mf"><mrow><mi>E</mi></mrow><mrow><mi>g</mi></mrow></msub></math>，</span>除以全部的能量：</p>
+<div class="eq" id="eq-s1"><div><math display="block"><mi>u</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>g</mi></mrow></msub><msubsup><mrow><mo>∫</mo></mrow><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>g</mi></mrow></msub></mrow><mrow><mi>∞</mi></mrow></msubsup><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></mfrac><mi>d</mi><mi>x</mi></mrow><mrow><msubsup><mrow><mo>∫</mo></mrow><mrow><mn>0</mn></mrow><mrow><mi>∞</mi></mrow></msubsup><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></mfrac><mi>d</mi><mi>x</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p>分母是 <span class="nb"><math displaystyle="true"><mfrac><mrow><msup><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></msup></mrow><mrow><mn>15</mn></mrow></mfrac></math>，</span>分子用數值計算。能隙太小，每個光子只留下一點點；能隙太大，能用的光子太少。最大值大約 44%，在 1.1 eV 附近，剛好接近矽。</p>
+<figure id="fig-sun"><div class="sim" data-sim="sun"></div><figcaption><b>圖 1</b>　橫軸是光子的能量，曲線是太陽的光譜。<span class="do"><b>動手做</b>改變能隙，看三個部分的比例。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>為什麼實際上更低</b></p><p>矽的 <math displaystyle="true"><msub class="mf"><mrow><mi>E</mi></mrow><mrow><mi>g</mi></mrow></msub><mo>=</mo><mn>1.12</mn></math> eV。(1) 2.24 eV 的綠光，光子的能量有多少比例變成熱？(2) 1400 nm 的紅外線能不能用？(3) 矽電池輸出的電壓大約 0.70 V，不是 1.12 V。44% 會變成多少？(4) 上面再疊一層能隙 1.8 eV 的電池，為什麼可以提高效率？</p><p class="idea"><b>怎麼想</b>輸出的電壓比能隙小，是因為電子和電洞也會重新結合。</p><details><summary>看解答</summary><p>(1) 一半。</p><p>(2) 0.89 eV，小於 1.12，不能。</p><p>(3) <math displaystyle="true"><mn>44</mn><mo>×</mo><mfrac><mrow><mn>0.70</mn></mrow><mrow><mn>1.12</mn></mrow></mfrac><mo>=</mo><mn>27</mn></math>%，接近目前最好的矽電池。</p><p>(4) 能量大的光子先由上層吸收，留下 1.8 eV；其他的穿過去給矽，浪費的熱比較少。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>44% 是<strong>單一能隙</strong>、沒有聚光、只考慮這兩種損失的結果。它不是熱力學的極限，疊很多層可以超過。</p></div></section>
+<p class="more"><a href="index.html#c2">讀完了，回到「固體的導電」</a></p>
+<footer>參考講義：CK師的普通物理銜接講義。章節順序參考大學普通物理的一般編排。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-sd.js"></script><script src="../common/app.js"></script>
+</body></html>
