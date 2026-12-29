@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>近視的太空望遠鏡｜CK師 大學普通物理教材</title>
+<meta name="claude:search" content="大學普通物理教材的進階補充頁：近視的太空望遠鏡。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="ge-adv-hst">
+<header class="top"><div class="wrap"><p><b>CK師｜大學普通物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c3">回到「幾何光學」</a><p class="no">進階思考</p><h1>近視的太空望遠鏡</h1><p class="lead">1990 年，哈伯太空望遠鏡送上太空，拍回來的照片卻是模糊的。原因是直徑 2.4 公尺的鏡面，邊緣磨得太平，只差了 2.2 微米。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#sphere">球面鏡的誤差</a></li><li><a href="#fix">幫望遠鏡戴眼鏡</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="sphere"><header class="h1"><h2>球面鏡的誤差</h2><p>球面像差</p></header>
+<h4>不用小角度近似</h4>
+<p>半徑 <math displaystyle="true"><mi>R</mi></math> 的球面鏡，平行光在離軸 <math displaystyle="true"><mi>h</mi></math> 處反射，入射角 <math displaystyle="true"><mi>θ</mi></math> 滿足 <span class="nb"><math displaystyle="true"><mi mathvariant="normal">sin</mi><mspace width=".17em"></mspace><mi>θ</mi><mo>=</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>R</mi></mrow></mfrac></math>。</span>反射的光和軸相交的地方，離球心</p>
+<div class="eq" id="eq-s1"><div><math display="block"><mfrac><mrow><mi>R</mi></mrow><mrow><mn>2</mn><mspace width=".17em"></mspace><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mi>θ</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p><math displaystyle="true"><mi>h</mi></math> 很小時是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>，</span>就是焦點。<math displaystyle="true"><mi>h</mi></math> 變大，交點往鏡面移動。用 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mi>θ</mi></mrow></mfrac><mo>≈</mo><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mrow><mi>θ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac></math>，</span>移動的距離是</p>
+<div class="eq" id="eq-s2"><div><math display="block"><mi mathvariant="normal">Δ</mi><mo>≈</mo><mfrac><mrow><msup><mrow><mi>h</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><mi>R</mi></mrow></mfrac></math></div><span>(2)</span></div>
+<p>邊緣和中央的光不能集中在同一點，這叫<strong>球面像差</strong>。在焦點處散開的半徑大約是 <span class="nb"><math displaystyle="true"><mi mathvariant="normal">Δ</mi><mfrac><mrow><mi>h</mi></mrow><mrow><mi class="ma">f</mi></mrow></mfrac></math>，</span>和 <math displaystyle="true"><mi>h</mi></math> 的<strong>三次方</strong>成正比。</p>
+<figure id="fig-hub"><div class="sim" data-sim="hub"></div><figcaption><b>圖 1</b>　球面鏡，光線由左邊平行進來。虛線是焦點。<span class="do"><b>動手做</b>增加鏡子的開口，看邊緣的光交在哪裡。</span></figcaption></figure>
+</section><section class="chap c2" id="fix"><header class="h1"><h2>幫望遠鏡戴眼鏡</h2><p>修正</p></header>
+<p>哈伯的主鏡要的形狀和拋物面很接近，製造時檢查的儀器裝錯了位置，所以鏡面非常平滑，卻精確地磨成錯誤的形狀。</p>
+<p>因為誤差非常規則，可以計算出來。1993 年太空人裝上一組小鏡子，故意帶有<strong>相反</strong>的誤差，兩者抵消，照片就清楚了。</p>
+<div class="ex"><p class="tag">例題 1　<b>誤差有多嚴重</b></p><p>(1) 球面鏡 <math displaystyle="true"><mi>R</mi><mo>=</mo><mn>2.0</mn></math> m、開口半徑 10 cm，邊緣和中央的交點差多少？(2) 在焦點處散開的半徑大約多大？(3) 開口縮小一半，散開的半徑變成幾分之幾？(4) 哈伯邊緣的誤差 2.2 μm，光來回差多少？可見光的波長約 0.5 μm，差幾個波長？</p><p class="idea"><b>怎麼想</b>焦距是 1.0 m。</p><details><summary>看解答</summary><p>(1) <math displaystyle="true"><mfrac><mrow><mn>0.010</mn></mrow><mrow><mn>8.0</mn></mrow></mfrac><mo>=</mo><mn>1.25</mn></math> mm。</p><p>(2) <math displaystyle="true"><mn>1.25</mn><mo>×</mo><mn>0.10</mn><mo>=</mo><mn>0.125</mn></math> mm。</p><p>(3) 三次方，<span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac></math>。</span></p><p>(4) 4.4 μm，大約 9 個波長。要得到清楚的影像，通常要小於四分之一個波長。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>「集中在一點」只有在光線的說法裡才成立。就算鏡面完美，光的波動性質仍然讓像變成一個小圓，第 26 章會計算它的大小。</p></div></section>
+<p class="more"><a href="index.html#c3">讀完了，回到「幾何光學」</a></p>
+<footer>參考講義：CK師的普通物理銜接講義。章節順序參考大學普通物理的一般編排。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ge.js"></script><script src="../common/app.js"></script>
+</body></html>
