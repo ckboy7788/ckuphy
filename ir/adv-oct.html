@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>看見視網膜的每一層｜CK師 大學普通物理教材</title>
+<meta name="claude:search" content="大學普通物理教材的進階補充頁：看見視網膜的每一層。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="ir-adv-oct">
+<header class="top"><div class="wrap"><p><b>CK師｜大學普通物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c3">回到「干涉」</a><p class="no">進階思考</p><h1>看見視網膜的每一層</h1><p class="lead">眼科醫生用一道光掃過眼睛，幾秒鐘就得到視網膜的剖面圖，可以分辨 5 微米厚的一層。它利用的，正是「同調長度很短」這個看似不好的性質。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#match">只有路程相同才干涉</a></li><li><a href="#scan">一層一層掃描</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="match"><header class="h1"><h2>只有路程相同才干涉</h2><p>短的同調長度</p></header>
+<h4>故意用不純的光</h4>
+<p>把邁克生干涉儀的一面鏡子換成眼睛。視網膜的每一層都會反射一點點光。使用波長範圍很寬的光，同調長度只有十幾微米：</p>
+<div class="eq" id="eq-z1"><div><math display="block"><msub><mrow><mi>L</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>=</mo><mfrac><mrow><msup class="mx"><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi mathvariant="normal">Δ</mi><mi class="mx">λ</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p>鏡子放在某個位置時，只有路程<strong>剛好相同</strong>的那一層，會和它干涉，其他層都只是背景。</p>
+<h4>分得多細</h4>
+<p>光走去又走回，所以能分辨的深度是同調長度的一半，在折射率 <math displaystyle="true"><mi>n</mi></math> 的組織裡再除以 <span class="nb"><math displaystyle="true"><mi>n</mi></math>：</span></p>
+<div class="eq" id="eq-z2"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi>z</mi><mo>≈</mo><mfrac><mrow><msup class="mx"><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mi>n</mi><mi mathvariant="normal">Δ</mi><mi class="mx">λ</mi></mrow></mfrac></math></div><span>(2)</span></div>
+<p>（光譜的形狀不同，前面的係數會稍微不同。）</p>
+<figure id="fig-oct"><div class="sim" data-sim="oct"></div><figcaption><b>圖 1</b>　組織裡有三層會反射，深度 20、35、80 微米。下圖是移動鏡子時收到的干涉訊號。<span class="do"><b>動手做</b>增加波長的範圍，看能不能把前兩層分開。</span></figcaption></figure>
+</section><section class="chap c2" id="scan"><header class="h1"><h2>一層一層掃描</h2><p>由一個點到一張圖</p></header>
+<p>鏡子移動一次，得到一個點的深度資料；光點再橫向掃描，就得到一張剖面圖。這個方法叫<strong>光學同調斷層掃描</strong>。它不用 X 光，也不接觸眼睛，現在是眼科最常用的檢查之一。</p>
+<div class="ex"><p class="tag">例題 1　<b>眼科的機器</b></p><p>光源的中心波長 840 nm，範圍 50 nm，組織的折射率 1.38。(1) 同調長度？(2) 能分辨多厚的一層？(3) 要分辨 2.0 μm，波長範圍要多寬？(4) 改用同調長度 300 m 的雷射，會看到什麼？</p><p class="idea"><b>怎麼想</b>代入式 <a class="ref" href="#eq-z2">(2)</a>。</p><details><summary>看解答</summary><p>(1) <math displaystyle="true"><mfrac><mrow><msup><mrow><mn>840</mn></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>50</mn></mrow></mfrac><mo>=</mo><mn>1.4</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>4</mn></mrow></msup></math> nm，14 μm。</p><p>(2) <math displaystyle="true"><mfrac><mrow><mn>14.1</mn></mrow><mrow><mn>2</mn><mo>×</mo><mn>1.38</mn></mrow></mfrac><mo>=</mo><mn>5.1</mn></math> μm。</p><p>(3) <math displaystyle="true"><mfrac><mrow><msup><mrow><mn>840</mn></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mo>×</mo><mn>1.38</mn><mo>×</mo><mn>2000</mn></mrow></mfrac><mo>=</mo><mn>130</mn></math> nm。</p><p>(4) 每一層都同時產生干涉，混在一起，無法知道來自哪個深度。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>它看不到很深的地方。光在組織裡會往四面八方散射，超過 1、2 mm 就很難收到訊號，所以適合眼睛和皮膚，不適合內臟。</p></div></section>
+<p class="more"><a href="index.html#c3">讀完了，回到「干涉」</a></p>
+<footer>參考講義：CK師的普通物理銜接講義。章節順序參考大學普通物理的一般編排。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ir.js"></script><script src="../common/app.js"></script>
+</body></html>
