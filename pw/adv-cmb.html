@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>整個宇宙的餘溫｜CK師 大學普通物理教材</title>
+<meta name="claude:search" content="大學普通物理教材的進階補充頁：整個宇宙的餘溫。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="pw-adv-cmb">
+<header class="top"><div class="wrap"><p><b>CK師｜大學普通物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#a2">回到「光子與物質波」</a><p class="no">進階思考</p><h1>整個宇宙的餘溫</h1><p class="lead">不管望遠鏡指向哪裡，都會收到微弱的電波，形狀是完美的黑體輻射，溫度只有 2.7 K。它是宇宙還很熱、很小的時候留下來的光。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#left">很久以前留下的光</a></li><li><a href="#size">拉長以後還是黑體</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="left"><header class="h1"><h2>很久以前留下的光</h2><p>宇宙背景輻射</p></header>
+<p>宇宙早期充滿自由的電子，光一直被散射，走不遠。溫度降到大約 3000 K 時，電子和原子核結合成原子，光從此可以直線前進，一直走到今天。</p>
+<p>當時的光最強在 1 μm 附近，為什麼現在變成電波？因為宇宙膨脹了。</p>
+</section><section class="chap c2" id="size"><header class="h1"><h2>拉長以後還是黑體</h2><p>膨脹和溫度</p></header>
+<p>所有的長度變成 <math displaystyle="true"><mi>s</mi></math> 倍，波長也變成 <math displaystyle="true"><mi>s</mi></math> 倍，每個光子的能量變成 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></mfrac></math>。</span>每個駐波裡的光子數沒有改變，而光子數只由 <math displaystyle="true"><mfrac><mrow><mi>h</mi><mi>f</mi></mrow><mrow><mi>k</mi><mi>T</mi></mrow></mfrac></math> 決定：</p>
+<div class="eq" id="eq-n1"><div><math display="block"><mfrac><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>f</mi><mo>/</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mrow><mi>k</mi><mi>T</mi><mi>′</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>h</mi><mi>f</mi></mrow><mrow><mi>k</mi><mi>T</mi></mrow></mfrac><mspace width="2em"></mspace><mi>T</mi><mi>′</mi><mo>=</mo><mfrac><mrow><mi>T</mi></mrow><mrow><mi>s</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p>對每一種頻率都成立，所以形狀<strong>仍然是黑體</strong>，只是溫度變低。</p>
+<p>把光子的數目對所有頻率積分，每單位體積的光子數和 <math displaystyle="true"><msup><mrow><mi>T</mi></mrow><mrow><mn>3</mn></mrow></msup></math> 成正比：</p>
+<div class="eq" id="eq-n2"><div><math display="block"><mi>n</mi><mo>=</mo><mn>2.03</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>7</mn></mrow></msup><mspace width=".17em"></mspace><msup><mrow><mi>T</mi></mrow><mrow><mn>3</mn></mrow></msup></math></div><span>(2)</span></div>
+<p>（<math displaystyle="true"><mi>n</mi></math> 的單位是每立方公尺，<math displaystyle="true"><mi>T</mi></math> 用 K。）</p>
+<figure id="fig-cmb"><div class="sim" data-sim="cmb"></div><figcaption><b>圖 1</b>　縱軸都調整成相同的高度，只比較位置和形狀。<span class="do"><b>動手做</b>增加膨脹的倍數，看曲線移動到哪裡。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>收聽宇宙</b></p><p>溫度取 2.73 K。(1) 最強的波長？(2) 從 3000 K 到現在，長度變成幾倍？(3) 現在每立方公分有幾個光子？(4) 能量密度是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>4</mn><mi>σ</mi><msup><mrow><mi>T</mi></mrow><mrow><mn>4</mn></mrow></msup></mrow><mrow><mi>c</mi></mrow></mfrac></math>，</span>每個光子的平均能量是多少 eV？</p><p class="idea"><b>怎麼想</b>(3) 1 m³ 是 <math displaystyle="true"><msup><mrow><mn>10</mn></mrow><mrow><mn>6</mn></mrow></msup></math> cm³。</p><details><summary>看解答</summary><p>(1) 1.06 mm，微波。</p><p>(2) 1100 倍。</p><p>(3) <math displaystyle="true"><mn>2.03</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>7</mn></mrow></msup><mo>×</mo><mn>20.3</mn><mo>=</mo><mn>4.1</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>8</mn></mrow></msup></math> 每立方公尺，每立方公分大約 410 個。你身邊現在就有。</p><p>(4) <math displaystyle="true"><mn>4.2</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>14</mn></mrow></msup></math> J/m³，除以 <span class="nb"><math displaystyle="true"><mn>4.1</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>8</mn></mrow></msup></math>，</span>得到 <math displaystyle="true"><mn>6.4</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>4</mn></mrow></msup></math> eV。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>這些光<strong>不是</strong>從宇宙的某個中心發出來的。早期的宇宙到處都在發光，現在每個方向都收得到，只是看到的是愈來愈遠的地方發出的光。</p></div></section>
+<p class="more"><a href="index.html#a2">讀完了，回到「光子與物質波」</a></p>
+<footer>參考講義：CK師的普通物理銜接講義。章節順序參考大學普通物理的一般編排。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-pw.js"></script><script src="../common/app.js"></script>
+</body></html>
