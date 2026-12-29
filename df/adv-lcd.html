@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>液晶螢幕的每一個點｜CK師 大學普通物理教材</title>
+<meta name="claude:search" content="大學普通物理教材的進階補充頁：液晶螢幕的每一個點。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="df-adv-lcd">
+<header class="top"><div class="wrap"><p><b>CK師｜大學普通物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c3">回到「繞射與偏振」</a><p class="no">進階思考</p><h1>液晶螢幕的每一個點</h1><p class="lead">兩片軸互相垂直的偏光片，中間不會有光。如果在中間讓偏振方向慢慢轉過 90°，光就能全部通過。液晶螢幕的每一個點，都是一個用電壓控制的小開關。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#twist">慢慢轉過去就不會變暗</a></li><li><a href="#cell">用電壓控制</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="twist"><header class="h1"><h2>慢慢轉過去就不會變暗</h2><p>很多片偏光片</p></header>
+<h4>分成很多小步</h4>
+<p>線偏振光要轉 90°。用 <math displaystyle="true"><mi>N</mi></math> 片偏光片，每一片比前一片多轉 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>90</mn><mo>°</mo></mrow><mrow><mi>N</mi></mrow></mfrac></math>，</span>每一片剩下 <span class="nb"><math displaystyle="true"><msup><mrow><mi mathvariant="normal">cos</mi></mrow><mrow><mn>2</mn></mrow></msup><mspace width=".17em"></mspace><mfrac><mrow><mn>90</mn><mo>°</mo></mrow><mrow><mi>N</mi></mrow></mfrac></math>：</span></p>
+<div class="eq" id="eq-l1"><div><math display="block"><mfrac><mrow><mi class="mf">I</mi></mrow><mrow><msub class="mf"><mrow><mi>I</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></mfrac><mo>=</mo><mo stretchy="false">(</mo><msup><mrow><mi mathvariant="normal">cos</mi></mrow><mrow><mn>2</mn></mrow></msup><mspace width=".17em"></mspace><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn><mi>N</mi></mrow></mfrac><msup><mrow><mo stretchy="false">)</mo></mrow><mrow><mi>N</mi></mrow></msup></math></div><span>(1)</span></div>
+<p><math displaystyle="true"><mi>N</mi><mo>=</mo><mn>1</mn></math> 是零。<math displaystyle="true"><mi>N</mi></math> 很大時，每一步的角度很小，<span class="nb"><math displaystyle="true"><msup><mrow><mi mathvariant="normal">cos</mi></mrow><mrow><mn>2</mn></mrow></msup><mspace width=".17em"></mspace><mi>x</mi><mo>≈</mo><mn>1</mn><mo>−</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></math>：</span></p>
+<div class="eq" id="eq-l2"><div><math display="block"><mfrac><mrow><mi class="mf">I</mi></mrow><mrow><msub class="mf"><mrow><mi>I</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></mfrac><mo>≈</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msup><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><mi>N</mi></mrow></mfrac></math></div><span>(2)</span></div>
+<p>愈來愈接近 1。只要每一步<strong>夠小</strong>，就能轉過 90° 而幾乎沒有損失。</p>
+<figure id="fig-tws"><div class="sim" data-sim="tws"></div><figcaption><b>圖 1</b>　每一片都比前一片多轉一點，最後一片和入射的方向垂直。<span class="do"><b>動手做</b>增加片數，看最後剩下的光。</span></figcaption></figure>
+</section><section class="chap c2" id="cell"><header class="h1"><h2>用電壓控制</h2><p>液晶</p></header>
+<p>液晶的分子像細長的棒子。夾在兩片玻璃之間，讓分子由上到下慢慢扭轉 90°，光的偏振方向會<strong>跟著轉</strong>，就像上面很多片的情形，可以穿過第二片偏光片，這個點是亮的。</p>
+<p>加上電壓，分子全部站起來，不再扭轉，光的方向不變，被第二片擋住，這個點變暗。電壓在中間時，就是灰色。</p>
+<p>（這是最早的設計。現在的螢幕有不同的排列方式，但是都靠兩片偏光片和液晶改變偏振。）</p>
+<div class="ex"><p class="tag">例題 1　<b>螢幕的效率</b></p><p>(1) <math displaystyle="true"><mi>N</mi><mo>=</mo><mn>3</mn></math> 時，剩多少光？(2) 要剩下 99%，大約需要幾片？(3) 背光是非偏振的白光，先穿過偏光片，再穿過只留下紅、綠或藍的濾光片，最多剩多少？(4) 為什麼戴太陽眼鏡看手機，轉到某個角度螢幕會變黑？</p><p class="idea"><b>怎麼想</b>(2) 用近似式 <a class="ref" href="#eq-l2">(2)</a>。</p><details><summary>看解答</summary><p>(1) <span class="nb"><math displaystyle="true"><msup><mrow><mi mathvariant="normal">cos</mi></mrow><mrow><mn>2</mn></mrow></msup><mspace width=".17em"></mspace><mn>30</mn><mo>°</mo><mo>=</mo><mn>0.75</mn></math>，</span><span class="nb"><math displaystyle="true"><msup><mrow><mn>0.75</mn></mrow><mrow><mn>3</mn></mrow></msup><mo>=</mo><mn>0.42</mn></math>。</span></p><p>(2) <math displaystyle="true"><mfrac><mrow><msup><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><mo>×</mo><mn>0.010</mn></mrow></mfrac><mo>=</mo><mn>247</mn></math> 片。</p><p>(3) <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>×</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>6</mn></mrow></mfrac></math>，</span>所以螢幕的背光很耗電。</p><p>(4) 螢幕發出的是線偏振光。和眼鏡的軸垂直時，光全部被擋住。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>液晶<strong>自己不發光</strong>，它只控制背光穿過多少。會自己發光的螢幕是另一種技術，黑色的地方可以完全關閉。</p></div></section>
+<p class="more"><a href="index.html#c3">讀完了，回到「繞射與偏振」</a></p>
+<footer>參考講義：CK師的普通物理銜接講義。章節順序參考大學普通物理的一般編排。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-df.js"></script><script src="../common/app.js"></script>
+</body></html>
