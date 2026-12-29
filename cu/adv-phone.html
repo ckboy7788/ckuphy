@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>手機充電的最後兩成｜CK師 大學普通物理教材</title>
+<meta name="claude:search" content="大學普通物理教材的進階補充頁：手機充電的最後兩成。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="cu-adv-phone">
+<header class="top"><div class="wrap"><p><b>CK師｜大學普通物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c3">回到「電流與電路」</a><p class="no">進階思考</p><h1>手機充電的最後兩成</h1><p class="lead">半小時就能充到七成，剩下的卻要等很久。這不是手機在偷懶，而是電池的內電阻造成的，數學和電容器充電一樣。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#cc">前半段：固定電流</a></li><li><a href="#cv">後半段：固定電壓</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="cc"><header class="h1"><h2>前半段：固定電流</h2><p>快速充電</p></header>
+<h4>簡化的電池</h4>
+<p>用一個簡單的模型。電池的電動勢隨電量 <math displaystyle="true"><mi>s</mi></math>（0 到 1）由 3.4 V 升到 4.2 V：</p>
+<div class="eq" id="eq-p1"><div><math display="block"><mi>ε</mi><mo>=</mo><mn>3.4</mn><mo>+</mo><mn>0.8</mn><mi>s</mi></math></div><span>(1)</span></div>
+<p>內電阻 <math displaystyle="true"><mi>r</mi><mo>=</mo><mn>0.050</mn></math> Ω，容量 4.0 A·h。電池兩端的電壓不可以超過 4.2 V，否則會損壞。</p>
+<p>充電時兩端的電壓是 <span class="nb"><math displaystyle="true"><mi>ε</mi><mo>+</mo><mi class="ma">I</mi><mi>r</mi></math>。</span>一開始電動勢低，可以用固定的 4.0 A 充電。電動勢升到 <math displaystyle="true"><mn>4.2</mn><mo>−</mo><mn>4.0</mn><mo>×</mo><mn>0.050</mn><mo>=</mo><mn>4.0</mn></math> V 時，也就是 <span class="nb"><math displaystyle="true"><mi>s</mi><mo>=</mo><mn>0.75</mn></math>，</span>兩端的電壓就碰到上限了。</p>
+<figure id="fig-phn"><div class="sim" data-sim="phn"></div><figcaption><b>圖 1</b>　紅線是充電的電流，橘線是電量。<span class="do"><b>動手做</b>移動時間，看電流什麼時候開始變小。</span></figcaption></figure>
+</section><section class="chap c2" id="cv"><header class="h1"><h2>後半段：固定電壓</h2><p>愈來愈慢</p></header>
+<p>之後只能把電壓固定在 4.2 V，電流由剩下的電位差決定：</p>
+<div class="eq" id="eq-p2"><div><math display="block"><mi class="ma">I</mi><mo>=</mo><mfrac><mrow><mn>4.2</mn><mo>−</mo><mi>ε</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>0.8</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mrow><mi>r</mi></mrow></mfrac></math></div><span>(2)</span></div>
+<p>電量愈滿，電流愈小。電量每小時增加 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi class="ma">I</mi></mrow><mrow><mn>4.0</mn></mrow></mfrac></math>，</span>所以 <math displaystyle="true"><mfrac><mrow><mi>d</mi><mi>s</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math> 和 <math displaystyle="true"><mn>1</mn><mo>−</mo><mi>s</mi></math> 成正比，又是指數：</p>
+<div class="eq" id="eq-p3"><div><math display="block"><mn>1</mn><mo>−</mo><mi>s</mi><mo>=</mo><mn>0.25</mn><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mi>t</mi><mo>/</mo><mi>τ</mi></mrow></msup><mspace width="2em"></mspace><mi>τ</mi><mo>=</mo><mn>0.25</mn></math></div><span>(3)</span></div>
+<p>這裡的時間用小時。每 15 分鐘，差距才縮小成 37%，永遠到不了 100%，手機會在電流夠小時宣布充飽。</p>
+<div class="ex"><p class="tag">例題 1　<b>充滿要多久</b></p><p>用上面的模型，由完全沒電開始。(1) 固定電流階段有多久？(2) 由 75% 充到 95%，還要多久？(3) 由 95% 充到 99% 呢？(4) 固定電流階段，內電阻的發熱功率是多少？如果改用 8.0 A 快充，發熱變成多少？固定電流階段會在多少電量結束？</p><p class="idea"><b>怎麼想</b>(4) 用 <span class="nb"><math displaystyle="true"><msup class="ma"><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>r</mi></math>，</span>再用 <math displaystyle="true"><mn>4.2</mn><mo>−</mo><mi class="ma">I</mi><mi>r</mi></math> 找出結束時的電動勢。</p><details><summary>看解答</summary><p>(1) <math displaystyle="true"><mfrac><mrow><mn>0.75</mn><mo>×</mo><mn>4.0</mn></mrow><mrow><mn>4.0</mn></mrow></mfrac><mo>=</mo><mn>0.75</mn></math> h，45 分鐘。</p><p>(2) <math displaystyle="true"><mn>0.25</mn><mspace width=".17em"></mspace><mi mathvariant="normal">ln</mi><mspace width=".17em"></mspace><mn>5</mn><mo>=</mo><mn>0.40</mn></math> h，24 分鐘。</p><p>(3) 同樣是差距變成五分之一，又是 24 分鐘。</p><p>(4) 0.80 W；8.0 A 時 3.2 W，4 倍。結束時電動勢 3.8 V，<span class="nb"><math displaystyle="true"><mi>s</mi><mo>=</mo><mn>0.50</mn></math>。</span>電流愈大，愈早進入變慢的階段。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>真實的電池，電動勢不是直線，內電阻也會隨溫度和老化改變。這個模型只說明<strong>為什麼變慢</strong>，數字不能直接套用在你的手機上。</p></div></section>
+<p class="more"><a href="index.html#c3">讀完了，回到「電流與電路」</a></p>
+<footer>參考講義：CK師的普通物理銜接講義。章節順序參考大學普通物理的一般編排。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-cu.js"></script><script src="../common/app.js"></script>
+</body></html>
