@@ -1,0 +1,43 @@
+// 氣體動力論的互動圖。載入後併進 SIMS。壓力紫、距離綠、溫度紅、速率藍
+{
+const HW={gas:1,P:'f',V:'x',T:'a',v:'v',U:'v',lambda:'x',x:'x',h:'x'},n1=x=>(+x).toFixed(1),abs=Math.abs,sq=Math.sqrt,{sin,cos,exp,log10,min,max}=Math;
+const pl=(f,a,b,c,n=140,st='')=>{let d='';for(let i=0;i<=n;i++)d+=(i?'L':'M')+f(a+(b-a)*i/n).map(n1).join(' ');return`<path d="${d}" class="${c}" style="fill:none;${st}"/>`};
+const area=(f,a,b,y0,st,n=90)=>{if(b<=a)return'';let d='';for(let i=0;i<=n;i++)d+=(i?'L':'M')+f(a+(b-a)*i/n).map(n1).join(' ');return`<path d="${d}L${n1(f(b)[0])} ${n1(y0)}L${n1(f(a)[0])} ${n1(y0)}z" style="${st}"/>`};
+const rect=(x,y,w,h,st)=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(max(0,w))}" height="${n1(max(0,h))}" style="${st}"/>`;
+const sci=(x,d=1)=>{let e=Math.floor(log10(x)),m=x/10**e;if(+m.toFixed(d)>=10){m/=10;e++}return m.toFixed(d)+'×10'+[...String(e)].map(c=>'⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]).join('')};
+const PUR='fill:var(--f);fill-opacity:.28',MET='fill:light-dark(#c9d6dc,#46555f);stroke:var(--ink);stroke-width:2',I=(f,a,b,n=600)=>{let z=0;for(let i=0;i<n;i++)z+=f(a+(b-a)*(i+.5)/n);return z*(b-a)/n};
+const MW=(M,T)=>{const a=M/2/8.31/T;return v=>4*PI*(a/PI)**1.5*v*v*exp(-a*v*v)};
+Object.assign(SIMS,{
+ang:{side:1,cmp:1,still:1,hue:HW,h:230,ctl:[{k:'q',n:'和法線的夾角 θ',u:'°',min:0,max:85,step:5,v:40,fmt:x=>x+'°'}],
+ draw(s){const q=rad(s.q),X=286,Y=112,L=92,c=cos(q),d=sin(q);let g=rect(X,20,16,184,MET)+seg2(60,Y,X,Y)+T(64,Y+20,'法線','sm','start')+seg2(n1(X-9-L*c),n1(Y-9-L*d),X-9,Y-3,'gl thin')+seg2(X-9,Y+3,n1(X-9-L*c),n1(Y+9+L*d),'gl thin');const y1=Y-L*d*.75-8,x1=X-9-L*c*.75,k=.42;
+  g+=arr(n1(x1),n1(y1),n1(x1+56*c),n1(y1+56*d),'v')+ball(n1(x1),n1(y1),9,'b1')+arr(X+16,Y,X+16+c*c*42+.01,Y,'f')+T(344,Y-12,'推力','sm cf','end');
+  return{svg:g,out:[['每次碰撞的衝量',(2*c).toFixed(2)+' p','2p\\cos\\theta'],['每秒碰撞的次數',c.toFixed(2)+' 倍','\\cos\\theta'],['對壓力的貢獻',(c*c).toFixed(2)+' 倍','\\cos^2\\theta']],say:s.q===0?'正對著牆，貢獻最大。':s.q>=75?'幾乎平行牆面，既撞得輕，又撞得少。':'所有方向平均起來是三分之一。'}}},
+per:{side:1,cmp:1,still:1,hue:HW,h:250,ctl:[{k:'r',n:'顆粒的半徑',u:'μm',min:.1,max:.4,step:.02,v:.2,fmt:x=>x.toFixed(2)+' μm'}],
+ draw(s){const w=4/3*PI*(s.r*1e-6)**3*207*9.8,H=1.38e-23*293/w*1e6,F=210,S=1-exp(-F/H);let g=rect(110,16,160,212,'fill:light-dark(#dff0fa,#1d3a50);stroke:var(--ink);stroke-width:2.5');for(let i=0;i<110;i++){const u=(i*.618034)%1,h=-H*Math.log(1-u*S),x=118+((i*73.13+i*i*1.7)%144);g+=ball(n1(x),n1(224-h),(1.4+s.r*8).toFixed(1),'dk')}for(const h of[0,100,200])g+=T(100,229-h,h+' μm','sm','end');
+  return{svg:g,out:[['扣掉浮力的重量',sci(w)+' N','w'],['數目變成 37% 的高度',H>=1000?f1(H/1000)+' mm':f1(H,H<10?1:0)+' μm','\\frac{kT}{w}']],say:H>150?'顆粒很小，幾乎到處都有。':H<15?'顆粒太重，大多在底部。':'下面多、上面少，每升高一段就乘上相同的比例。'}}},
+deg:{side:1,cmp:1,still:1,hue:HW,h:240,ctl:[{k:'L',n:'溫度 T',u:'K',min:1.4,max:3.8,step:.05,v:2.5,fmt:x=>f1(10**x,0)+' K'}],
+ draw(s){const R=T0=>1/(1+(85/T0)**3.5),V=T0=>{const x=6300/T0;return x>60?0:x*x*exp(x)/(exp(x)-1)**2},C=l=>1.5+R(10**l)+V(10**l),X=l=>50+(l-1.4)*118,Y=c=>214-c*52,t=10**s.L,r=R(t),v=V(t);let g=arr(50,214,50,18,'dkl')+arr(46,206,350,206,'dkl')+pl(l=>[X(l),Y(C(l))],1.4,3.8,'ln a')+ball(n1(X(s.L)),n1(Y(C(s.L))),7,'b1');for(const[c,n]of[[1.5,'3/2 R'],[2.5,'5/2 R'],[3.5,'7/2 R']])g+=seg2(50,Y(c),344,Y(c),'gl thin')+T(46,Y(c)+5,n,'sm','end');for(const[l,n]of[[2,'100 K'],[3,'1000 K']])g+=T(X(l),226,n,'sm');
+  return{svg:g,out:[['移動','有'],['轉動',r>.8?'有':r<.2?'凍結':'開始出現'],['振動',v>.8?'有':v<.05?'凍結':'開始出現'],['熱容量',C(s.L).toFixed(2)+' R']],say:v>.05?'溫度夠高，兩個原子開始振動。':r>.8?'室溫附近，可以移動和轉動，但是不振動。':r<.2?'很冷的時候，連轉動都停了，和單原子氣體相同。':'轉動正在出現。'}}},
+gau:{side:1,cmp:1,still:1,hue:HW,h:230,seg:{k:'M',v:28,o:[[4,'氦'],[28,'氮'],[131,'氙']]},ctl:[{k:'T',n:'溫度 T',u:'K',min:100,max:1000,step:50,v:300,fmt:x=>x+' K'}],
+ draw(s){const S=sq(8.31*s.T/s.M*1000),X=v=>180+v*.105,f=v=>[X(v),190-6.6e4*exp(-v*v/2/S/S)/S/2.5066*(s.M===4?1:1)*.55];const k=f(0)[1]<18?172/(190-f(0)[1]):1,F=v=>[X(v),190-(190-f(v)[1])*k];let g=area(F,max(-1560,-S),min(1560,S),190,PUR)+arr(14,190,350,190,'dkl')+pl(F,-1560,1560,'ln v',240)+seg2(180,190,180,16)+T(180,212,'0','sm')+T(75,212,'−1000','sm')+T(285,212,'1000','sm')+T(346,226,'（m/s）','sm','end');
+  return{svg:g,out:[['標準差 σ',f1(S,0)+' m/s','\\sqrt{\\frac{kT}{m}}'],['σ 之內的分子','68%']],say:s.M===4?'分子輕，速度的範圍很寬。':s.M===131?'分子重，大多數都很慢。':'往左和往右一樣多，平均是零。'}}},
+mxw:{side:1,cmp:1,still:1,hue:HW,h:240,ctl:[{k:'T',n:'氮氣的溫度 T',u:'K',min:200,max:1200,step:50,v:300,fmt:x=>x+' K'},{k:'c',n:'門檻速率',u:'m/s',min:200,max:1600,step:50,v:800,fmt:x=>x+' m/s'}],
+ draw(s){const F=MW(.028,s.T),X=v=>36+v*.15,G=v=>[X(v),196-F(v)*6.6e4],p=I(F,s.c,6000);let g=area(G,s.c,2050,196,PUR)+arr(36,200,36,20,'dkl')+arr(32,196,350,196,'dkl')+pl(G,0,2050,'ln v')+seg2(n1(X(s.c)),196,n1(X(s.c)),70,'gl');for(const v of[500,1000,1500,2000])g+=T(X(v),214,v,'sm');g+=T(346,234,'速率（m/s）','sm','end');
+  return{svg:g,out:[['最可能的速率',f1(sq(2*8.31*s.T/.028),0)+' m/s','\\sqrt{\\frac{2kT}{m}}'],['超過門檻的分子',p<1e-4?sci(p*100)+'%':(p*100).toFixed(p<.01?2:1)+'%']],say:p<.001?'門檻太高，幾乎沒有分子。升高溫度看看。':p<.1?'只有尾巴的一小群超過門檻。':'超過門檻的分子不少。'}}},
+flx:{side:1,cmp:1,still:1,hue:HW,h:240,ctl:[{k:'T',n:'氮氣的溫度 T',u:'K',min:200,max:1200,step:50,v:300,fmt:x=>x+' K'}],
+ draw(s){const F=MW(.028,s.T),a=.028/2/8.31/s.T,G=v=>2*a*a*v**3*exp(-a*v*v),X=v=>36+v*.15,Y=y=>196-y*6.4e4;let g=arr(36,200,36,20,'dkl')+arr(32,196,350,196,'dkl')+pl(v=>[X(v),Y(F(v))],0,2050,'gl dash')+pl(v=>[X(v),Y(G(v))],0,2050,'ln v');for(const v of[500,1000,1500,2000])g+=T(X(v),214,v,'sm');g+=T(346,234,'速率（m/s）','sm','end');
+  return{svg:g,out:[['裡面最可能的速率',f1(sq(1/a),0)+' m/s','\\sqrt{\\frac{2kT}{m}}'],['跑出來最可能的速率',f1(sq(1.5/a),0)+' m/s','\\sqrt{\\frac{3kT}{m}}'],['跑出來的平均動能','裡面的 1.33 倍','2kT']],say:'跑得快的分子，每秒撞到小洞的機會比較多。'}}},
+sur:{side:1,cmp:1,still:1,hue:HW,h:230,ctl:[{k:'p',n:'壓力 P',u:'Pa',min:-4,max:-1,step:.1,v:-2,fmt:x=>sci(10**x)+' Pa'}],
+ draw(s){const la=6.8e-3/10**s.p,X=x=>40+x*290,Y=y=>186-y*150,f=x=>[X(x),Y(exp(-x/la))];let g=area(f,0,1,186,'fill:var(--x);fill-opacity:.2')+arr(40,190,40,18,'dkl')+arr(36,186,350,186,'dkl')+pl(f,0,1,'ln x')+T(34,Y(1)+5,'1','sm','end')+T(X(0),206,'0','sm')+T(X(.5),206,'0.5 m','sm')+T(X(1),206,'1 m','sm');if(la<1)g+=seg2(n1(X(la)),186,n1(X(la)),n1(Y(exp(-1))))+T(n1(X(la)+4),n1(Y(exp(-1))-8),'λ','sm cx','start');const e=exp(-.5/la);
+  return{svg:g,out:[['平均自由徑 λ',la<.01?f1(la*1000)+' mm':la.toFixed(la<10?2:1)+' m','\\frac{kT}{\\sqrt{2}\\pi d^2P}'],['走 0.5 m 還沒碰撞',e<.001?'幾乎沒有':f1(e*100,0)+'%','e^{-x/\\lambda}']],say:la>5?'幾乎全部直接飛到右邊。':la<.1?'很快就撞到空氣分子，走不遠。':'每走一段，都乘上相同的比例。'}}},
+vac:{side:1,cmp:1,still:1,hue:HW,h:230,ctl:[{k:'p',n:'夾層的壓力 P',u:'Pa',min:-3,max:5,step:.2,v:5,fmt:x=>x>=3||x<0?sci(10**x)+' Pa':f1(10**x)+' Pa'}],
+ draw(s){const K=p=>1/(1+2*6.8e-3/10**p/.005),X=p=>46+(p+3)*36,Y=k=>184-k*140,la=6.8e-3/10**s.p,k=K(s.p);let g=arr(46,188,46,18,'dkl')+arr(42,184,350,184,'dkl')+pl(p=>[X(p),Y(K(p))],-3,5,'ln a')+ball(n1(X(s.p)),n1(Y(k)),7,'b1')+T(56,26,'傳熱的能力','sm','start');for(const[p,n]of[[-3,'0.001'],[0,'1'],[3,'1000'],[5,'大氣']])g+=T(X(p),204,n,'sm');g+=T(346,224,'壓力（Pa）','sm','end');
+  return{svg:g,out:[['平均自由徑 λ',la<1e-6?sci(la)+' m':la<1e-3?f1(la*1e6,0)+' μm':la<1?f1(la*1000)+' mm':f1(la)+' m'],['傳熱的能力',k>.995?'100%':(k*100).toFixed(k<.01?2:0)+'%']],say:s.p>=3?'抽掉很多空氣，傳熱幾乎沒有減少。':k>.2?'平均自由徑接近夾層的 5 mm，開始有效。':'分子直接從一面飛到另一面，壓力愈低傳熱愈少。'}}},
+vdw:{side:1,cmp:1,still:1,hue:HW,h:240,ctl:[{k:'T',n:'溫度',u:'Tc',min:.8,max:1.5,step:.02,v:1.2,fmt:x=>x.toFixed(2)+' Tc'}],
+ draw(s){const P=(v,t)=>8*t/(3*v-1)-3/v/v,X=v=>40+v*76,Y=p=>200-p*74,cl=h=>`<clipPath id="kt-vdw"><rect x="42" y="14" width="306" height="186"/></clipPath><g clip-path="url(#kt-vdw)">${h}</g>`;let g=cl(pl(v=>[X(v),Y(P(v,1))],.45,4,'gl dash',260)+pl(v=>[X(v),max(-60,Y(P(v,s.T)))],.45,4,'ln f',260))+arr(40,204,40,14,'dkl')+arr(36,200,350,200,'dkl')+ball(X(1),Y(1),6,'dk')+T(X(1)+10,Y(1)-8,'臨界點','sm','start')+T(50,22,'壓力','sm cf','start')+T(346,220,'體積','sm','end');
+  return{svg:g,out:[['二氧化碳的實際溫度',f1(304*s.T,0)+' K'],['臨界體積的壓力',P(1,s.T).toFixed(2)+' Pc']],say:s.T>=1.02?'曲線一路下降，加再大的壓力也不會出現液體。':s.T>=.99?'剛好在臨界溫度，黑點的地方是水平的。':'中間有一段往上升，不能穩定存在，會分成液體和氣體。'}}},
+box:{side:1,cmp:1,still:1,hue:HW,h:260,ctl:[{k:'L',n:'邊長 L',u:'倍',min:1,max:4,step:.1,v:2,fmt:x=>x.toFixed(1)+' 倍'}],
+ draw(s){const w=52*s.L,x0=180-w/2,y0=125;let g=rect(x0,y0-w/2,w,w,'fill:light-dark(#fff6d8,#3b3420);stroke:var(--ink);stroke-width:4')+pl(u=>[x0+u*w,y0-(6+w*.08)*sin(6*PI*u)],0,1,'ln a',160)+rect(154,y0-26,52,52,'fill:none;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:4 4');
+  return{svg:g,out:[['波長',s.L.toFixed(1)+' 倍','L'],['溫度 T',(1/s.L).toFixed(2)+' 倍','\\frac{1}{L}'],['能量密度',(s.L**-4).toFixed(s.L>2?4:3)+' 倍','\\frac{1}{L^4}']],say:s.L===1?'原來的盒子。':'波數不變，波長跟著盒子拉長，所以光變冷。'}}}
+});
+}
