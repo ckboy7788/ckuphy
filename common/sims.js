@@ -13,7 +13,10 @@ const arr=(x1,y1,x2,y2,c,lb='',dx=6,dy=4)=>{const L=Math.hypot(x2-x1,y2-y1);if(L
 const vecOn=(x,y,lb,c)=>{const m=lb.match(/^(Δ?)[vr]/);if(!m)return'';const a=x+(m[1]?9:0),h=y-11.5;return`<path d="M${a} ${h}h8m-3 -2.500l3 2.500l-3 2.500" class="ln ${c}" style="stroke-width:1.300"/>`};
 const net=(x1,y1,x2,y2,lb='',dx=0,dy=0,an='middle')=>{const L=Math.hypot(x2-x1,y2-y1);if(L<5)return'';const u=(x2-x1)/L,w=(y2-y1)/L,h=Math.min(14,L*.45),e=h*.64,bx=x2-u*h,by=y2-w*h;
  return`<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" class="net"/><path d="M${x2} ${y2}L${bx-w*e} ${by+u*e}L${bx+w*e} ${by-u*e}z" class="neth"/>${lb?mk(x2+dx,y2+dy,lb,"lb r",an):''}`};
+// 受力圖（老師 2026-12-29）：受力的物體用 FB 填色，和它受到的力同色；第二個物體包在 g2() 裡換成另一個色系；gv 由力的尖端拉虛線標出施力者
+const FB='fill:color-mix(in srgb,var(--f) 38%,light-dark(#fff,#10202e));stroke:var(--f);stroke-width:2.2',g2=h=>`<g style="--f:light-dark(#a24a00,#ffb067)">${h}</g>`;
 const seg2=(x1,y1,x2,y2,c='gl dash')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+const gv=(x,y,X,Y,t,an='start')=>seg2(x.toFixed(1),y.toFixed(1),X.toFixed(1),Y.toFixed(1),'ln f dash')+T((X+(an==='start'?3:an==='end'?-3:0)).toFixed(1),(Y+5).toFixed(1),t,'sm cf',an);
 // 由力的作用點 p、兩個力的尖端 a 和 b，畫出平行四邊形的另外兩邊
 const para=(p,a,b)=>{const c=[a[0]+b[0]-p[0],a[1]+b[1]-p[1]];return seg2(...a,...c,'par')+seg2(...b,...c,'par')};
 const lab=(x,y,t,c='f',an='start')=>mk(x,y,t,'lb '+c,an);
