@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>原子核怎麼穿過牆｜CK師 大學普通物理教材</title>
+<meta name="claude:search" content="大學普通物理教材的進階補充頁：原子核怎麼穿過牆。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="se-adv-alpha">
+<header class="top"><div class="wrap"><p><b>CK師｜大學普通物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b3">回到「薛丁格方程式」</a><p class="no">進階思考</p><h1>原子核怎麼穿過牆</h1><p class="lead">釙的兩種同位素都放出 α 粒子，能量只差不到兩倍，半衰期卻差了十三個數量級。用穿隧，一條式子就能說明。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#wall">比能量還高的牆</a></li><li><a href="#life">差很多的半衰期</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="wall"><header class="h1"><h2>比能量還高的牆</h2><p>庫侖位障</p></header>
+<p>α 粒子在原子核內受到核力吸引，一離開核的表面，就只剩電的排斥，位能</p>
+<div class="eq" id="eq-p1"><div><math display="block"><mi class="ma">U</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>Z</mi><msup><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><mi>π</mi><msub><mrow><mi>ε</mi></mrow><mrow><mn>0</mn></mrow></msub><mi>r</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p><math displaystyle="true"><mi>Z</mi></math> 是剩下的原子核的電荷數。鉛（<span class="nb"><math displaystyle="true"><mi>Z</mi><mo>=</mo><mn>82</mn></math>）</span>的表面，半徑大約 9 fm，<math displaystyle="true"><mi class="ma">U</mi></math> 高達 26 MeV，而 α 粒子的能量只有 4 到 9 MeV。照牛頓力學，它永遠出不來。</p>
+</section><section class="chap c2" id="life"><header class="h1"><h2>差很多的半衰期</h2><p>指數的力量</p></header>
+<p>牆不是平的，把每一小段的 <math displaystyle="true"><mi>κ</mi><mi>d</mi><mi>r</mi></math> 積分，從核的表面 <math displaystyle="true"><mi>R</mi></math> 到位能等於 <math displaystyle="true"><mi class="mf">E</mi></math> 的 <span class="nb"><math displaystyle="true"><mi>b</mi></math>：</span></p>
+<div class="eq" id="eq-p2"><div><math display="block"><mi>T</mi><mo>≈</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mi>G</mi></mrow></msup></math></div><span>(2)</span></div>
+<div class="eq" id="eq-p3"><div><math display="block"><mi>G</mi><mo>=</mo><mn>2</mn><msubsup><mrow><mo>∫</mo></mrow><mrow><mi>R</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mfrac><mrow><msqrt><mrow><mn>2</mn><mi>m</mi><mo stretchy="false">(</mo><mi class="ma">U</mi><mo>−</mo><mi class="mf">E</mi><mo stretchy="false">)</mo></mrow></msqrt></mrow><mrow><mi>ħ</mi></mrow></mfrac><mi>d</mi><mi>r</mi></math></div><span>(3)</span></div>
+<p>α 粒子在核內來回，每秒撞牆大約 <math displaystyle="true"><mfrac><mrow><mi>v</mi></mrow><mrow><mn>2</mn><mi>R</mi></mrow></mfrac></math> 次，每次有 <math displaystyle="true"><mi>T</mi></math> 的機會離開。所以半衰期</p>
+<div class="eq" id="eq-p4"><div><math display="block"><mi>t</mi><mo>≈</mo><mfrac><mrow><mn>0.693</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mfrac><mrow><mn>2</mn><mi>R</mi></mrow><mrow><mi>v</mi></mrow></mfrac></math></div><span>(4)</span></div>
+<figure id="fig-alp"><div class="sim" data-sim="alp"></div><figcaption><b>圖 1</b>　黑點是釙的六種同位素的實驗值，紫線是式子的計算，縱軸每格 1000 倍。<span class="do"><b>動手做</b>改變 α 粒子的能量，看牆的厚度和半衰期。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>兩種釙</b></p><p><math displaystyle="true"><mfrac><mrow><msup><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><mi>π</mi><msub><mrow><mi>ε</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></mfrac><mo>=</mo><mn>1.44</mn></math> MeV·fm，<math displaystyle="true"><mi>R</mi><mo>=</mo><mn>9.0</mn></math> fm，<span class="nb"><math displaystyle="true"><mi>Z</mi><mo>=</mo><mn>82</mn></math>。</span>(1) 能量 5.4 MeV 的 α 粒子，牆的外緣 <math displaystyle="true"><mi>b</mi></math> 在哪裡？(2) 8.95 MeV 呢？(3) α 粒子的 <math displaystyle="true"><mi>m</mi><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>3727</mn></math> MeV，8.95 MeV 時每秒撞牆幾次？(4) 計算得到的 <math displaystyle="true"><mi>G</mi></math> 分別是 62 和 33，穿過機率的比是多少？</p><p class="idea"><b>怎麼想</b><span class="nb"><math displaystyle="true"><mi>b</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>82</mn><mo>×</mo><mn>1.44</mn></mrow><mrow><mi class="mf">E</mi></mrow></mfrac></math>。</span></p><details><summary>看解答</summary><p>(1) 44 fm，牆厚 35 fm。</p><p>(2) 26 fm，牆厚 17 fm。</p><p>(3) <math displaystyle="true"><mi>v</mi><mo>=</mo><mi>c</mi><msqrt><mrow><mfrac><mrow><mn>2</mn><mo>×</mo><mn>8.95</mn></mrow><mrow><mn>3727</mn></mrow></mfrac></mrow></msqrt></math><wbr><math displaystyle="true"><mo>=</mo><mn>2.1</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>7</mn></mrow></msup></math> m/s，除以 18 fm，<math displaystyle="true"><mn>1.2</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>21</mn></mrow></msup></math> 次。</p><p>(4) <math displaystyle="true"><msup><mrow><mi>e</mi></mrow><mrow><mn>29</mn></mrow></msup><mo>=</mo><mn>4</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>12</mn></mrow></msup></math> 倍。能量不到兩倍，半衰期由一百多天變成不到一微秒。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>這個計算很粗略，半衰期可能差到幾十倍。但是實驗值橫跨了<strong>十四個數量級</strong>，式子都能跟上，說明想法是對的。</p></div></section>
+<p class="more"><a href="index.html#b3">讀完了，回到「薛丁格方程式」</a></p>
+<footer>參考講義：CK師的普通物理銜接講義。章節順序參考大學普通物理的一般編排。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-se.js"></script><script src="../common/app.js"></script>
+</body></html>
