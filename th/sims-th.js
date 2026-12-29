@@ -1,0 +1,44 @@
+// 溫度與第一定律的互動圖。載入後併進 SIMS。壓力與功紫、體積與長度綠、溫度與熱量紅、內能與速率藍
+{
+const HW={gas:1,P:'f',W:'f',V:'x',L:'x',x:'x',T:'a',Q:'a',U:'v',v:'v'},n1=x=>(+x).toFixed(1),abs=Math.abs,sq=Math.sqrt,{sin,cos,exp,log,min,max}=Math;
+const pl=(f,a,b,c,n=100,st='')=>{let d='';for(let i=0;i<=n;i++)d+=(i?'L':'M')+f(a+(b-a)*i/n).map(n1).join(' ');return`<path d="${d}" class="${c}" style="fill:none;${st}"/>`};
+const area=(f,a,b,y0,st,n=80)=>{let d='';for(let i=0;i<=n;i++)d+=(i?'L':'M')+f(a+(b-a)*i/n).map(n1).join(' ');return`<path d="${d}L${n1(f(b)[0])} ${n1(y0)}L${n1(f(a)[0])} ${n1(y0)}z" style="${st}"/>`};
+const rect=(x,y,w,h,st)=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(max(0,w))}" height="${n1(max(0,h))}" style="${st}"/>`;
+const PUR='fill:var(--f);fill-opacity:.26',MET='fill:light-dark(#c9d6dc,#46555f);stroke:var(--ink);stroke-width:2.5',WAT='fill:light-dark(#8fc7ea,#2f6f9c)',ICE='fill:light-dark(#fff,#dcebf5);stroke:var(--ink);stroke-width:2',ORG='stroke:light-dark(#d9730d,#ffb067)';
+const heat=t=>`color-mix(in srgb,var(--a) ${n1(max(0,min(100,t)))}%,light-dark(#cfe3f2,#33526b))`;
+Object.assign(SIMS,{
+exp:{side:1,cmp:1,still:1,hue:HW,h:230,ctl:[{k:'T',n:'升高的溫度',u:'K',min:0,max:500,step:20,v:240,fmt:x=>x+' K'}],
+ draw(s){const k=1+s.T*3.6e-4,R=84*k,r=40*k;let g=`<path d="M${n1(180-R)} 112A${n1(R)} ${n1(R)} 0 1 0 ${n1(180+R)} 112A${n1(R)} ${n1(R)} 0 1 0 ${n1(180-R)} 112M${n1(180-r)} 112A${n1(r)} ${n1(r)} 0 1 1 ${n1(180+r)} 112A${n1(r)} ${n1(r)} 0 1 1 ${n1(180-r)} 112z" style="fill:${heat(s.T/6)};fill-rule:evenodd;stroke:var(--ink);stroke-width:2.5"/><circle cx="180" cy="112" r="84" class="gl dash" style="fill:none"/><circle cx="180" cy="112" r="40" class="gl dash" style="fill:none"/>`;
+  return{svg:g,out:[['孔的直徑增加',(s.T*1.7e-3).toFixed(2)+'%','\\alpha\\Delta T'],['孔的面積增加',(s.T*3.4e-3).toFixed(2)+'%','2\\alpha\\Delta T']],say:s.T?'虛線是原來的大小。環和洞一起變大。':'還沒有加熱。'}}},
+cap:{side:1,cmp:1,still:1,hue:HW,h:240,ctl:[{k:'T',n:'最後的溫度 T',u:'K',min:5,max:30,step:1,v:20,fmt:x=>x+' K'}],
+ draw(s){const X=t=>44+t*9.6,Y=c=>196-c*92,C=t=>5.9e-5*t**3,f=t=>[X(t),Y(C(t))];let g=area(f,0,s.T,196,PUR)+arr(44,200,44,20,'dkl')+arr(40,196,350,196,'dkl')+pl(f,0,30,'ln f')+seg2(n1(X(s.T)),196,n1(X(s.T)),n1(Y(C(s.T))),'ln f')+T(54,24,'熱容量 C','sm','start')+T(346,232,'溫度（K）','sm','end');for(const t of[10,20,30])g+=T(X(t),214,t,'sm');const Q=5.9e-5*s.T**4/4;
+  return{svg:g,out:[['熱容量 C',C(s.T).toFixed(3)+' J/(mol·K)','aT^3'],['熱量 Q',Q.toFixed(2)+' J','\\frac{a}{4}T^4']],say:s.T===10?'記住這個熱量，再調到 20 K 看看。':s.T===20?'是 10 K 時的 16 倍。':'溫度愈低，升溫需要的熱量愈少。'}}},
+dif:{side:1,cmp:1,still:1,hue:HW,h:230,ctl:[{k:'t',n:'時間 t',u:'τ',min:0,max:3,step:.05,v:0,fmt:x=>x.toFixed(2)+' τ'}],
+ draw(s){const X=u=>60+u*240,B=[[1,1],[6,.32]],F=u=>B.reduce((z,[n,b])=>z+b*sin(n*PI*u)*exp(-n*n*s.t),0),y0=176;let g='';for(let i=0;i<48;i++)g+=`<rect x="${60+i*5}" y="${y0+6}" width="5.4" height="26" style="fill:${heat(max(0,F((i+.5)/48))*85)}"/>`;g+=rect(60,y0+6,240,26,'fill:none;stroke:var(--ink);stroke-width:2')+seg2(40,y0,330,y0,'gl')+pl(u=>[X(u),y0-118*sin(PI*u)],0,1,'gl dash')+pl(u=>[X(u),y0-118*F(u)],0,1,'ln a',200)+T(24,40,'溫度','sm ca','start')+T(180,y0+24+26,'平板','sm');
+  const a=exp(-s.t),b=exp(-36*s.t);return{svg:g,out:[['大的形狀剩下',f1(a*100,0)+'%','e^{-t/\\tau}'],['細的起伏剩下',b<.001?'幾乎沒有':f1(b*100,b<.1?1:0)+'%','e^{-36t/\\tau}']],say:!s.t?'虛線是大的形狀，紅線還加上了細的起伏。':b>.02?'細的起伏正在很快消失。':'細的起伏不見了，只剩一個平滑的形狀慢慢變小。'}}},
+pat:{side:1,cmp:1,still:1,hue:HW,h:250,seg:{k:'p',v:'a',o:[['a','先等壓'],['c','等溫'],['b','先等容']]},ctl:[],
+ draw(s){const X=v=>46+v*82,Y=p=>206-p*.52,A=[X(1),Y(300)],B=[X(3),Y(100)];let g='',c;if(s.p==='c'){const f=v=>[X(v),Y(300/v)];g=area(f,1,3,Y(0),PUR);c=pl(f,1,3,'ln f')}else{const h=s.p==='a'?300:100;g=rect(X(1),Y(h),X(3)-X(1),Y(0)-Y(h),PUR);c=`<path d="M${A.map(n1)}L${s.p==='a'?B[0]+' '+A[1]:A[0]+' '+B[1]}L${B.map(n1)}" class="ln f" style="fill:none"/>`}
+  g+=arr(46,210,46,22,'dkl')+arr(42,206,350,206,'dkl')+c+ball(...A,7,'dk')+ball(...B,7,'dk')+T(56,26,'壓力（kPa）','sm','start')+T(346,242,'體積（L）','sm','end')+T(40,Y(300)+5,'300','sm','end')+T(40,Y(100)+5,'100','sm','end')+T(X(1),224,'1','sm')+T(X(3),224,'3','sm')+T(A[0]+12,A[1]-10,'甲','sm','start')+T(B[0]+12,B[1]+(-10),'乙','sm','start');
+  const W=s.p==='a'?600:s.p==='b'?200:329.6;return{svg:g,out:[['作的功 W',f1(W,0)+' J','\\int PdV'],['熱量 Q',f1(W,0)+' J','\\Delta U+W'],['內能的變化','0']],say:'甲和乙的 PV 相同，溫度相同。走的路不同，功和熱量都不同。'}}},
+ent:{side:1,cmp:1,still:1,hue:HW,h:240,ctl:[{k:'Q',n:'加入的熱量 Q',u:'J',min:0,max:4000,step:200,v:2000,fmt:x=>x+' J'}],
+ draw(s){const a=s.Q/(2.5*8.31),b=s.Q/(3.5*8.31),h0=80,h=h0*(1+b/300),c=(x,H,t,n,fix)=>rect(x,206-H,110,H,`fill:${heat(t/2.6)}`)+`<path d="M${x} 36V206H${x+110}V36" class="gl"/>`+rect(x+2,206-H-12,106,12,MET)+(fix?rect(x-8,206-H-20,14,10,'fill:var(--ink)')+rect(x+104,206-H-20,14,10,'fill:var(--ink)'):'')+T(x+55,230,n,'sm');
+  let g=c(40,h0,a,'活塞固定',1)+c(210,h,b,'活塞可以移動',0)+seg2(200,206-h0,330,206-h0);if(s.Q)g+=arr(338,206-h0,338,206-h,'x');
+  return{svg:g,out:[['左邊升高的溫度',f1(a,0)+' K','\\frac{Q}{C_V}'],['右邊升高的溫度',f1(b,0)+' K','\\frac{Q}{C_P}'],['右邊作的功 W',f1(8.31*b,0)+' J','P\\Delta V']],say:s.Q?'右邊有一部分的熱量變成功，所以溫度升得比較少。':'兩邊都是 300 K 的空氣。'}}},
+adi:{side:1,cmp:1,still:1,hue:HW,h:250,ctl:[{k:'r',n:'體積變成原來的',u:'倍',min:.2,max:1,step:.02,v:.4,fmt:x=>x.toFixed(2)+' 倍'}],
+ draw(s){const X=v=>46+v*262,Y=p=>206-p*18.4,A=v=>[X(v),Y(v**-1.4)],B=v=>[X(v),Y(1/v)];let g=area(A,s.r,1,206,PUR)+arr(46,210,46,14,'dkl')+arr(42,206,350,206,'dkl')+pl(B,.2,1.08,'gl dash')+pl(A,.2,1.08,'ln',100,ORG)+ball(...A(1),6,'dk')+ball(...A(s.r).map(n1),7,'b1')+ball(...B(s.r).map(n1),5,'dk')+T(120,34,'絕熱（橘線）','sm','start')+T(120,54,'等溫（虛線）','sm','start')+T(56,22,'壓力','sm','start')+T(346,242,'體積','sm','end');
+  const P=s.r**-1.4,t=300*s.r**-.4;return{svg:g,out:[['絕熱的壓力 P',P.toFixed(2)+' atm','V^{-\\gamma}'],['等溫的壓力 P',(1/s.r).toFixed(2)+' atm','V^{-1}'],['絕熱的溫度 T',f1(t,0)+' K']],say:s.r===1?'還沒有壓縮，300 K、1 atm。':'絕熱壓縮時溫度升高，所以壓力上升得更快。'}}},
+noz:{side:1,cmp:1,still:1,hue:HW,h:200,ctl:[{k:'v',n:'流速 v',u:'m/s',min:0,max:760,step:20,v:300,fmt:x=>x+' m/s'}],
+ draw(s){const t=300-s.v**2/2010,h=t/300;let g=`<path d="M20 40H140L200 84H250V116H200L140 160H20z" style="fill:${heat(75)}"/><path d="M196 81L200 84H346V116H200L196 119z" style="fill:${heat(75*h)}"/><path d="M20 40H140L200 84H250M20 160H140L200 116H250" class="gl"/>`+T(80,105,'300 K','sm')+(s.v?arr(256,100,256+s.v*.11+6,100,'v'):'')+T(80,184,'容器','sm')+T(290,146,f1(t,0)+' K','sm ca');
+  return{svg:g,out:[['每公斤的動能',f1(s.v**2/2000)+' kJ','\\frac{1}{2}v^2'],['溫度 T',f1(t,0)+' K','T_0-\\frac{v^2}{2c_P}']],say:s.v>700?'內能快用完了，流速最多到 777 m/s。':s.v?'流得愈快，溫度愈低。動能由焓轉換而來。':'還沒有流動。'}}},
+rad:{side:1,cmp:1,still:1,hue:HW,h:240,ctl:[{k:'T',n:'開始的溫度',u:'K',min:200,max:600,step:20,v:400,fmt:x=>x+' K'}],
+ draw(s){const K=3*5.67e-8/40500*3600,X=h=>46+h*7,Y=t=>200-t*.29,F=h=>(1/s.T**3+K*h)**(-1/3),k=K/3*s.T**3;let g=arr(46,204,46,14,'dkl')+arr(42,200,350,200,'dkl')+pl(h=>[X(h),Y(s.T*exp(-k*h))],0,41,'gl dash')+pl(h=>[X(h),Y(F(h))],0,41,'ln a')+T(56,22,'溫度','sm ca','start')+T(346,236,'時間（小時）','sm','end');for(const h of[10,20,30,40])g+=T(X(h),218,h,'sm');for(const t of[200,400,600])g+=T(40,Y(t)+5,t,'sm','end');const half=7/s.T**3/K;
+  return{svg:g,out:[['開始時每平方公尺的功率',f1(5.67e-8*s.T**4,0)+' W','\\sigma T^4'],['降到一半溫度的時間',f1(half)+' 小時']],say:'輻射冷卻的後半段比指數衰減慢得多。開始的溫度愈高，前面降得愈快。'}}},
+eva:{side:1,cmp:1,still:1,hue:HW,h:220,ctl:[{k:'T',n:'開始的溫度',u:'°C',min:0,max:90,step:5,v:25,fmt:x=>x+' °C'}],
+ draw(s){const m=exp(-4.19*s.T/2470),i=m*2500/2834,w=300;let g=T(30,32,'開始：1 kg 的水','sm','start')+rect(30,40,w,30,WAT+';stroke:var(--ink);stroke-width:2')+T(30,102,'最後','sm','start')+rect(30,110,w*i,30,ICE)+rect(30+w*i,110,w*(1-i),30,'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 4')+T(n1(30+w*i/2),130,'冰','sm')+T(n1(30+w*i+w*(1-i)/2),166,'水蒸氣','sm');
+  return{svg:g,out:[['降到 0 °C 時剩下',m.toFixed(3)+' kg','e^{-c\\Delta T/L}'],['最後的冰',i.toFixed(3)+' kg'],['蒸發的水',(1-i).toFixed(3)+' kg']],say:s.T?'不用冰箱，水自己蒸發一部分，剩下的就結冰了。':'開始就是 0 °C，蒸發一成多，其餘全部結冰。'}}},
+lav:{side:1,cmp:1,still:1,hue:HW,h:210,ctl:[{k:'M',n:'馬赫數（位置）',u:'',min:.2,max:2.4,step:.05,v:1,fmt:x=>x.toFixed(2)}],
+ draw(s){const R=M=>(1/M)*((1+.2*M*M)/1.2)**3,X=M=>24+(M-.2)*142,H=M=>24*sq(R(M)),U=[],L=[];for(let i=0;i<=90;i++){const M=.2+2.2*i/90;U.push(n1(X(M))+' '+n1(100-H(M)));L.unshift(n1(X(M))+' '+n1(100+H(M)))}const x=X(s.M),h=H(s.M),t=300/(1+.2*s.M**2),v=s.M*20*sq(t);
+  let g=`<path d="M${U.join('L')}L${L.join('L')}z" style="fill:light-dark(#ffcf9a,#6b451c)"/><path d="M${U.join('L')}M${L.join('L')}" class="gl"/>`+seg2(n1(x),n1(100-h),n1(x),n1(100+h),'gl')+arr(n1(x),100,n1(min(354,+x+v*.09)),100,'v')+T(X(1),192,'最窄處','sm')+seg2(n1(X(1)),130,n1(X(1)),176);
+  return{svg:g,out:[['截面積（最窄處的）',R(s.M).toFixed(2)+' 倍'],['溫度 T',f1(t,0)+' K','\\frac{T_0}{1+0.2M^2}'],['流速 v',f1(v,0)+' m/s','Mc']],say:abs(s.M-1)<.01?'剛好是聲速，這裡最窄。':s.M<1?'比聲音慢，管子縮小才會加速。':'比聲音快，管子放大才會加速。'}}}
+});
+}

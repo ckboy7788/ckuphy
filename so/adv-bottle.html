@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>吹瓶口的聲音｜CK師 大學普通物理教材</title>
+<meta name="claude:search" content="大學普通物理教材的進階補充頁：吹瓶口的聲音。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="so-adv-bottle">
+<header class="top"><div class="wrap"><p><b>CK師｜大學普通物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c3">回到「聲波」</a><p class="no">進階思考</p><h1>吹瓶口的聲音</h1><p class="lead">對著瓶口輕輕吹，會發出低沉的「嗚」聲。瓶子只有二十公分高，照管中駐波計算，聲音應該高得多。原因是瓶子不像管子，它比較像一個重物接著彈簧。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#box">瓶子裡的空氣</a></li><li><a href="#fill">裝了水以後</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="box"><header class="h1"><h2>瓶子裡的空氣</h2><p>空氣當彈簧</p></header>
+<h4>瓶頸是重物，瓶身是彈簧</h4>
+<p>瓶頸的截面積是 <span class="nb"><math displaystyle="true"><mi>A</mi></math>，</span>長度是 <span class="nb"><math displaystyle="true"><mi>ℓ</mi></math>，</span>裡面一小段空氣的質量是 <span class="nb"><math displaystyle="true"><mi>m</mi><mo>=</mo><mi>ρ</mi><mi>A</mi><mi>ℓ</mi></math>。</span>它往瓶裡移動 <math displaystyle="true"><mi class="mx">x</mi></math> 時，瓶身的空氣體積減少 <span class="nb"><math displaystyle="true"><mi>A</mi><mi class="mx">x</mi></math>，</span>壓力增加</p>
+<div class="eq" id="eq-b1"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi class="mf">P</mi><mo>=</mo><mi>B</mi><mfrac><mrow><mi>A</mi><mi class="mx">x</mi></mrow><mrow><mi>V</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p>把瓶頸的空氣推回去，力是 <span class="nb"><math displaystyle="true"><mi>A</mi><mi mathvariant="normal">Δ</mi><mi class="mf">P</mi><mo>=</mo><mfrac><mrow><mi>B</mi><msup><mrow><mi>A</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>V</mi></mrow></mfrac><mi class="mx">x</mi></math>。</span>力和位移成正比，方向相反，就像彈簧，彈力常數是</p>
+<div class="eq" id="eq-b2"><div><math display="block"><mi>k</mi><mo>=</mo><mfrac><mrow><mi>B</mi><msup><mrow><mi>A</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>V</mi></mrow></mfrac></math></div><span>(2)</span></div>
+<h4>固有頻率</h4>
+<p>用 <math displaystyle="true"><mi>f</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msqrt><mrow><mfrac><mrow><mi>k</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt></math> 和 <span class="nb"><math displaystyle="true"><msup class="mv"><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mfrac><mrow><mi>B</mi></mrow><mrow><mi>ρ</mi></mrow></mfrac></math>，</span>密度消掉了：</p>
+<div class="eq" id="eq-b3"><div><math display="block"><mi>f</mi><mo>=</mo><mfrac><mrow><mi class="mv">v</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msqrt><mrow><mfrac><mrow><mi>A</mi></mrow><mrow><mi>V</mi><mi>ℓ</mi></mrow></mfrac></mrow></msqrt></math></div><span>(3)</span></div>
+<p>這叫做<strong>亥姆霍茲共鳴器</strong>。頻率只看聲速和三個尺寸，瓶身是圓是方都沒有關係。前提是瓶子比波長小很多，瓶裡每一處的壓力幾乎相同。</p>
+</section><section class="chap c2" id="fill"><header class="h1"><h2>裝了水以後</h2><p>改變體積</p></header>
+<p>水不容易壓縮，所以裝水等於<strong>減少 <math displaystyle="true"><mi>V</mi></math></strong>。體積剩下四分之一，頻率變成 2 倍，高八度。</p>
+<figure id="fig-bot"><div class="sim" data-sim="bot"></div><figcaption><b>圖 1</b>　瓶身的容積 500 mL，瓶頸的截面積 3.0 cm²，有效長度 6.0 cm。<span class="do"><b>動手做</b>慢慢加水，看頻率怎麼上升。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>用瓶子演奏</b></p><p>瓶身的容積 500 mL，瓶頸的截面積 3.0 cm²，有效長度 6.0 cm，聲速 343 m/s。(1) 空瓶的頻率？(2) 這個聲音的波長？適合用這個模型嗎？(3) 瓶高 20 cm，當成一端封閉的管子計算，頻率是多少？(4) 要發出高五度的音（頻率 1.5 倍），要加多少水？</p><p class="idea"><b>怎麼想</b>面積、體積先換成公尺。(4) 頻率和 <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mi>V</mi></mrow></msqrt></mrow></mfrac></math> 成正比。</p><details><summary>看解答</summary><p>(1) <math displaystyle="true"><mfrac><mrow><mn>343</mn></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msqrt><mrow><mfrac><mrow><mn>3.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow><mrow><mn>5.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>4</mn></mrow></msup><mo>×</mo><mn>0.060</mn></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>173</mn></math> Hz。</p><p>(2) <math displaystyle="true"><mfrac><mrow><mn>343</mn></mrow><mrow><mn>173</mn></mrow></mfrac><mo>=</mo><mn>2.0</mn></math> m，是瓶高的十倍，適合。</p><p>(3) <math displaystyle="true"><mfrac><mrow><mn>343</mn></mrow><mrow><mn>4</mn><mo>×</mo><mn>0.20</mn></mrow></mfrac><mo>=</mo><mn>429</mn></math> Hz，和實際聽到的差很多。瓶子不是管子。</p><p>(4) <math displaystyle="true"><mi>V</mi><mo>=</mo><mfrac><mrow><mn>500</mn></mrow><mrow><msup><mrow><mn>1.5</mn></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math><wbr><math displaystyle="true"><mo>=</mo><mn>222</mn></math> mL，加 278 mL。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>敲瓶子和吹瓶子剛好相反。敲的時候，是玻璃和水一起振動，水愈多愈重，聲音愈<strong>低</strong>。</p></div>
+<p>汽車開一扇後窗，有時會感到很低的「轟轟」聲，也是同樣的現象。車廂是瓶身，窗口是瓶頸。</p></section>
+<p class="more"><a href="index.html#c3">讀完了，回到「聲波」</a></p>
+<footer>參考講義：CK師的普通物理銜接講義。章節順序參考大學普通物理的一般編排。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-so.js"></script><script src="../common/app.js"></script>
+</body></html>
