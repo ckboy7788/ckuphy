@@ -8,7 +8,7 @@ const GR='light-dark(#0b7a43,#7fe0a8)',RD='light-dark(#cf3222,#ff9d8a)',PU='ligh
 const lab=(x,y,t,c,a='start')=>`<text x="${n1(x)}" y="${n1(y)}" class="sm" text-anchor="${a}" style="fill:${c};font-weight:700">${t}</text>`,line=(x1,y1,x2,y2,c,w=2.5,d='')=>`<path d="M${n1(x1)} ${n1(y1)}L${n1(x2)} ${n1(y2)}" style="stroke:${c};stroke-width:${w};${d?'stroke-dasharray:'+d:''}"/>`;
 const lg=Math.log10,fl=Math.floor,sup=n=>String(n).split('').map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''),e10=(x,d=1)=>{let p=fl(lg(x)+1e-9),a=(x/10**p).toFixed(d);if(+a>=10){p++;a=(1).toFixed(d)}return a+'×10'+sup(p)},kB=8.617e-5,VT=.02585;
 const dot=(x,y,c,r=3,f=1)=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" style="fill:${f?c:'none'};stroke:${c};stroke-width:1.5"/>`;
-const EFm=[['鉀',13.9],['鈉',25.4],['銀',58.6],['銅',85],['鋁',181]],ef=n=>.3646*n**(2/3);
+const EFm=[['鉀',13.9],['鈉',25.4],['銀',58.6],['銅',85],['鋁',181]],ef=n=>.365*n**(2/3);
 const BG=t=>{if(t<3)return 0;const b=343/t;let z=0;const n=160,u=min(b,40);for(let i=0;i<n;i++){const x=(i+.5)*u/n;z+=x**5/((exp(x)-1)*(1-exp(-x)))}return z*u/n/b**5},BG0=BG(293);
 const SX=(()=>{const n=600,a=[];for(let i=0;i<n;i++){const x=(i+.5)/n*24;a.push([x*kB*5800,x**3/(exp(x)-1)])}return a})(),ST=SX.reduce((z,p)=>z+p[1],0);
 Object.assign(SIMS,{
