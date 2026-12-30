@@ -1,6 +1,7 @@
 // 自學講義的共用程式：正文已寫在各單元的 index.html，這裡只接上可調的圖、練習題、目錄和閱讀進度
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='ck-read-'+document.body.dataset.unit,LT='ABCDE';let P={ans:{},chk:{},at:''};try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+// 三個教材網站同一個網域，代碼會重複（例如 am、kt），所以紀錄的名稱要分開。舊紀錄只搬這一章自己的作答；am 和資優的題號完全相同，分不出是誰的，不搬
+const OLD='ck-read-'+document.body.dataset.unit,KEY='ck-uphy-read-'+document.body.dataset.unit,LT='ABCDE';let P={ans:{},chk:{},at:''};try{const n=localStorage.getItem(KEY);if(n)P={...P,...JSON.parse(n)};else if(document.body.dataset.unit!=='am'&&typeof PRACTICE!=='undefined'){const o=JSON.parse(localStorage.getItem(OLD)||'{}').ans||{};for(const i in o)if(PRACTICE[i])P.ans[i]=o[i]}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
 // ── 可調的圖 ──
 $$('.sim').forEach(e=>mountSim(e,e.dataset.sim));
