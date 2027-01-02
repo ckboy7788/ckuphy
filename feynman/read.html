@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>費曼物理學講義導讀</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<style>:root{color-scheme:light}*{box-sizing:border-box;min-width:0}body{margin:0;background:#dfe7e4;color:#17303f;font:16px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}:focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+header{position:sticky;top:0;z-index:2;background:#1f5a4c;color:#fff}header div{max-width:960px;margin:auto;display:flex;align-items:center;gap:4px 14px;padding:4px 12px}header a{color:#fff;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;text-underline-offset:4px}h1{flex:1;font-size:17px;line-height:1.35;margin:0}
+main{max-width:960px;margin:auto;padding:10px 0}img{display:block;width:100%;height:auto;background:#fff;margin:0 0 10px}
+nav{max-width:960px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 12px 20px}nav a{background:#fff;border-radius:12px;padding:10px 16px;min-height:64px;text-decoration:none;color:inherit}nav a:hover{background:#ffe08a}nav b{display:block;color:#1f5a4c;font-size:14px}nav .n{text-align:right;grid-column:2}
+footer{max-width:960px;margin:auto;padding:0 14px 36px;font-size:14px;color:#3d555f}#z{display:none}@media(max-width:700px){header div{gap:2px 10px}h1{font-size:15px}#z{display:block;font:inherit;font-weight:700;min-height:44px;padding:0 10px;border:0;background:#ffe08a;color:#17303f;border-radius:10px;white-space:nowrap}main{overflow-x:auto}img{width:124%;max-width:none;margin-left:-12%}.z img{width:200%;margin-left:-20%}}</style></head><body>
+<header><div><a href="index.html" id="back">目錄</a><h1 id="t"></h1><button id="z" type="button" aria-pressed="false">放大</button><a id="dl" download>PDF</a></div></header>
+<main id="m"></main><nav id="n" aria-label="前後章"></nav>
+<footer>長屹老師撰寫的導讀筆記，經同意放在這裡閱讀，請不要另外轉載。</footer>
+<script>
+fetch('toc.json').then(r=>r.json()).then(({books})=>{const A=books.flatMap(b=>b.chapters.map(x=>({...x,v:b.n}))),c=new URLSearchParams(location.search).get('c'),i=Math.max(0,A.findIndex(x=>x.c===c)),x=A[i],$=k=>document.getElementById(k),nm=x=>`第${'一二三'[x.v-1]}冊第 ${x.n} 章　${x.t}`;
+ $('t').textContent=nm(x);document.title=nm(x)+'｜費曼物理學講義導讀';$('back').href='index.html#v'+x.v;$('dl').href=`pdf/${x.c}.pdf`;$('dl').download=`費曼導讀 ${x.c} ${x.t}.pdf`;
+ $('m').innerHTML=Array.from({length:x.pages},(_,k)=>`<img src="p/${x.c}/${k+1}.webp" width="1242" height="1754" alt="${nm(x)}，第 ${k+1} 頁，共 ${x.pages} 頁"${k>1?' loading="lazy"':''}>`).join('');
+ $('z').onclick=()=>{const m=$('m'),h=document.documentElement,f=scrollY/h.scrollHeight,o=m.classList.toggle('z');$('z').textContent=o?'縮小':'放大';$('z').setAttribute('aria-pressed',o);scrollTo(0,f*h.scrollHeight);m.scrollLeft=0};
+ const a=(y,l,k)=>y?`<a class="${k}" href="read.html?c=${y.c}"><b>${l}</b>${y.t}</a>`:'';$('n').innerHTML=a(A[i-1],'上一章','p')+a(A[i+1],'下一章','n')});
+</script></body></html>
